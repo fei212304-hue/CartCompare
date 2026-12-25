@@ -8,7 +8,8 @@ from .services.link_parser import parse_product_link
 
 
 class LinkParseAPIView(APIView):
-    """Parse a link string only; this endpoint performs no network request."""
+    """Parse a pasted link/share text; only PDD ?ps= share codes read one redirect header."""
+
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
 
@@ -19,7 +20,7 @@ class LinkParseAPIView(APIView):
         ]
         if not parts:
             return Response({"detail": "请提供 url 或 share_text。"}, status=status.HTTP_400_BAD_REQUEST)
-        return Response(parse_product_link("\n".join(parts)).to_dict())
+        return Response(parse_product_link("\n".join(parts), allow_share_lookup=True).to_dict())
 
 
 class ProductListCreateAPIView(generics.ListCreateAPIView):

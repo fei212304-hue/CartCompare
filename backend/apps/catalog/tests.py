@@ -1,3 +1,5 @@
+from unittest import mock
+
 from rest_framework.test import APITestCase
 
 
@@ -32,3 +34,18 @@ class ProductLinkParseAPITests(APITestCase):
         self.assertEqual(response.data["platform"], "jd")
         self.assertEqual(response.data["title_hint"], "测试商品 500ml")
         self.assertEqual(response.data["price_hint"], "19.90")
+
+    def test_parse_pdd_share_code_resolves_goods_id(self):
+        with mock.patch(
+            "apps.catalog.services.link_parser.lookup_pdd_share_goods_id",
+            return_value="1043774606306",
+        ):
+            response = self.client.post(
+                "/api/links/parse/",
+                {"url": "https://mobile.yangkeduo.com/goods2.html?ps=Halg5e0hcS"},
+                format="json",
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["status"], "parsed")
+        self.assertEqual(response.data["platform"], "pdd")
+        self.assertEqual(response.data["product_id"], "1043774606306")

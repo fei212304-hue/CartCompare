@@ -2,7 +2,7 @@
 
 CartCompare 是一个面向中国大陆消费者的跨平台真实到手价比较工具。当前后端是 MVP 基础工程，提供商品/规格管理、商品链接字符串解析、比较清单、优惠规则和价格计算 API。
 
-> **重要边界：** 当前链接解析器只分析用户提交的 URL 字符串，不会访问淘宝、天猫、京东或拼多多网页，不会跟随短链，不会读取 Cookie、登录态或验证码，也不会声称取得实时商品价格。商品名称、SKU、价格与优惠资格必须由用户确认，或由后续经平台授权的数据适配器提供。
+> **重要边界：** 链接解析器主要分析用户提交的 URL 字符串与分享文案，不抓取淘宝、天猫、京东或拼多多商品页面内容，不跟随短链跳转，不读取 Cookie、登录态或验证码，也不会声称取得实时商品价格。唯一例外：拼多多分享码链接（`goods2.html?ps=…`）会读取一次 HTTPS 重定向响应头以取得 `goods_id`（不跟随跳转、不读正文）。商品名称、SKU、价格与优惠资格必须由用户确认，或由后续经平台授权的数据适配器提供。
 
 ## 技术栈
 
@@ -95,13 +95,13 @@ Django Admin：`http://127.0.0.1:8000/admin/`（先执行 `python manage.py crea
 
 ## 测试
 
-纯业务逻辑测试（43 项，不依赖 Django）：
+纯业务逻辑测试（48 项，不依赖 Django）：
 
 ```bash
 python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer -v
 ```
 
-Django 项目检查与全量测试（需先安装 `requirements.txt`，共 67 项：43 项纯 Python + 24 项 Django 测试）：
+Django 项目检查与全量测试（需先安装 `requirements.txt`，共 73 项：48 项纯 Python + 25 项 Django 测试）：
 
 ```bash
 python manage.py check
@@ -119,7 +119,7 @@ apps/catalog/       商品、SKU、链接解析
 apps/comparisons/   比价清单、比较项、优惠与价格计算、凑单
 apps/providers/     淘宝官方 API 客户端与平台状态
 config/             Django 项目配置
-tests/              纯业务逻辑单元测试（43 项）
+tests/              纯业务逻辑单元测试（48 项）
 docs/               API 示例、业务规则与部署说明
 ```
 

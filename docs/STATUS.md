@@ -13,8 +13,8 @@
 |---|---|---|
 | Django 系统检查 | `python manage.py check` | 通过，0 issues，无告警 |
 | 迁移一致性 | `python manage.py makemigrations --check --dry-run` | 通过，No changes detected（最新迁移 `comparisons/0004`）|
-| 全部后端测试 | `python manage.py test` | **67 项通过**（43 项纯 Python 单测 + 24 项 Django 测试）|
-| 纯 Python 单测 | `python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer` | 43 项通过 |
+| 全部后端测试 | `python manage.py test` | **73 项通过**（48 项纯 Python 单测 + 25 项 Django 测试）|
+| 纯 Python 单测 | `python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer` | 48 项通过 |
 | 前端类型检查 | `npm run typecheck` | 通过，无错误 |
 | 前端生产构建 | `npm run build` | 通过：1652 modules，`dist/assets/index-*.js` 487.69 kB（gzip 167.50 kB）、CSS 130.32 kB（gzip 19.50 kB），无 chunk 体积告警 |
 | 锁文件 | `frontend/package-lock.json` | 已由 `npm install --registry https://registry.npmmirror.com` 生成并提交 |
@@ -35,7 +35,7 @@
 
 ## 当前能力
 
-- 链接字符串解析（淘宝/天猫/京东/拼多多域名与商品编号，及分享文案中「商品名」/价格提示的预填，不联网）
+- 链接字符串解析（淘宝/天猫/京东/拼多多域名与商品编号，及分享文案中「商品名」/价格提示的预填）；拼多多 `?ps=` 分享码链接会向拼多多域名读取一次 HTTPS 重定向响应头以取得 `goods_id`（不跟随跳转、不读正文），其余解析不联网
 - 注册 / 登录 / 登出（DRF Token），用户级数据隔离
 - 比较清单：创建、读取、重命名、删除；历史列表返回最近 50 条
 - 比较项：添加、读取、修改费用与优惠字段、替换多优惠列表、删除；删除后保留商品快照

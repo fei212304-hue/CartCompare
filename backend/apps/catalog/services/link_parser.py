@@ -1,15 +1,23 @@
-"""Safe, non-networking URL parser for supported China e-commerce links.
+"""Safe URL parser for supported China e-commerce links.
 
-This module NEVER opens a URL, follows redirects, requests a page, uses cookies,
-or attempts to bypass platform controls. It only inspects the text supplied by
-the user: the URL gives platform and item id; optional title/price hints are
-extracted from the surrounding share text (for example 「商品名」 and ¥89.90) and
-are always presented as suggestions for the user to confirm.
-Short links are deliberately returned as needs_resolution.
+By default this module ONLY inspects the text supplied by the user: the URL
+gives platform and item id; optional title/price hints are extracted from the
+surrounding share text (for example 「商品名」 and ¥89.90) and are always
+presented as suggestions for the user to confirm. It never reads page content,
+cookies, login state or captcha, and short links are deliberately returned as
+needs_resolution.
+
+The single exception is Pinduoduo share links whose goods id is hidden behind
+an opaque share code (?ps=...): when the caller opts in with
+``allow_share_lookup=True``, ``lookup_pdd_share_goods_id`` reads one HTTPS
+redirect response from Pinduoduo's own host and keeps only the numeric
+goods_id. Redirects are not followed and the page body is never consumed.
 """
 from __future__ import annotations
 
 import re
+import urllib.error
+import urllib.request
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
 from urllib.parse import parse_qs, urlsplit
@@ -28,6 +36,12 @@ TITLE_NOISE = {
     "淘宝", "天猫", "京东", "拼多多", "手机淘宝", "淘宝网", "天猫商城", "京东商城", "拼多多商城",
     "复制", "打开", "点击打开", "点击链接", "点击链接直接打开", "立即购买", "领券", "分享",
 }
+PDD_SHARE_PATH_RE = re.compile(r"/goods\d*\.html")
+PDD_SHARE_TIMEOUT_SECONDS = 5.0
+PDD_MOBILE_USER_AGENT = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+    "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+)
 
 
 @dataclass(frozen=True)
@@ -99,8 +113,80 @@ def _is_domain(host: str, domain: str) -> bool:
     return host == domain or host.endswith("." + domain)
 
 
-def parse_product_link(value: str) -> LinkParseResult:
-    """Parse a Taobao/Tmall/JD/PDD URL without making network requests."""
+def _is_pdd_share_link(host: str, path: str, query: dict[str, list[str]]) -> bool:
+    """True for a Pinduoduo goods page whose share code (?ps=) hides the goods_id."""
+    if not (
+        _is_domain(host, "yangkeduo.com")
+        or _is_domain(host, "pinduoduo.com")
+        or _is_domain(host, "pdd.com")
+    ):
+        return False
+    if not PDD_SHARE_PATH_RE.fullmatch(path or ""):
+        return False
+    if query.get("goods_id") or query.get("goodsId"):
+        return False
+    return bool(query.get("ps"))
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Turn redirects into errors so the Location header can be inspected."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def lookup_pdd_share_goods_id(url: str, *, timeout: float = PDD_SHARE_TIMEOUT_SECONDS) -> str | None:
+    """Resolve a Pinduoduo share link (?ps=) to its goods_id via one redirect hop.
+
+    Safety limits: only HTTPS Pinduoduo hosts are contacted, the redirect is NOT
+    followed, the response body is never read, and only the goods_id query
+    parameter of the Location header is returned. Any failure returns None.
+    System proxies (HTTP(S)_PROXY / Windows proxy settings) are honoured.
+    """
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower().rstrip(".")
+        if parts.scheme.lower() != "https" or parts.port not in (None, 443):
+            return None
+        path = parts.path or "/"
+        query = parse_qs(parts.query)
+        if not _is_pdd_share_link(host, path, query):
+            return None
+        target = "https://" + host + path + (("?" + parts.query) if parts.query else "")
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler(), _NoRedirectHandler())
+        request = urllib.request.Request(
+            target,
+            method="GET",
+            headers={
+                "User-Agent": PDD_MOBILE_USER_AGENT,
+                "Accept": "text/html",
+                "Accept-Language": "zh-CN,zh;q=0.9",
+                "Connection": "close",
+            },
+        )
+        try:
+            with opener.open(request, timeout=timeout) as response:
+                status = response.status
+                location = response.headers.get("Location") or ""
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            location = (exc.headers.get("Location") or "") if exc.headers else ""
+            exc.close()
+        if status not in (301, 302, 303, 307, 308):
+            return None
+    except Exception:
+        return None
+    match = re.search(r"[?&]goods_id=([A-Za-z0-9_-]{1,40})(?:&|$)", location)
+    return match.group(1) if match else None
+
+
+def parse_product_link(value: str, *, allow_share_lookup: bool = False) -> LinkParseResult:
+    """Parse a Taobao/Tmall/JD/PDD URL.
+
+    Offline by default. With ``allow_share_lookup=True`` a Pinduoduo ``?ps=``
+    share link may trigger ``lookup_pdd_share_goods_id`` (one redirect header
+    read, no page content) to recover the goods_id.
+    """
     raw_url = _extract_url(value)
     if not raw_url:
         return LinkParseResult("invalid", message="未发现 http/https 商品链接。")
@@ -137,6 +223,8 @@ def parse_product_link(value: str) -> LinkParseResult:
     platform = None
     product_id = None
     sku_id = None
+    share_lookup_failed = False
+    resolved_from_share = False
 
     if _is_domain(host, "taobao.com"):
         platform = "taobao"
@@ -153,6 +241,12 @@ def parse_product_link(value: str) -> LinkParseResult:
     elif _is_domain(host, "yangkeduo.com") or _is_domain(host, "pinduoduo.com") or _is_domain(host, "pdd.com"):
         platform = "pdd"
         product_id = (query.get("goods_id") or query.get("goodsId") or [None])[0]
+        if not product_id and allow_share_lookup and _is_pdd_share_link(host, path, query):
+            product_id = lookup_pdd_share_goods_id(raw_url)
+            if product_id:
+                resolved_from_share = True
+            else:
+                share_lookup_failed = True
     else:
         return LinkParseResult(
             "unsupported", canonical_url=raw_url, message="暂不支持该商品链接域名。", **hints
@@ -162,15 +256,24 @@ def parse_product_link(value: str) -> LinkParseResult:
         return LinkParseResult("invalid", platform=platform, message="商品编号格式不符合预期。")
 
     if not product_id:
+        message = "已识别平台，但未能从链接中提取商品编号；请手动补充商品信息。"
+        if share_lookup_failed:
+            message = (
+                "已识别为拼多多分享链接，但分享码未能自动展开出商品编号；"
+                "请在拼多多打开后重新复制带 goods_id 的链接，或手动填写商品信息。"
+            )
         return LinkParseResult(
             "needs_confirmation", platform=platform, canonical_url=raw_url,
-            message="已识别平台，但未能从链接中提取商品编号；请手动补充商品信息。",
+            message=message,
             **hints,
         )
 
+    message = "已识别平台和商品编号；商品名称、SKU、价格仍需用户确认或由授权数据源补全。"
+    if resolved_from_share:
+        message = "已根据拼多多分享码展开得到商品编号；商品名称、SKU、价格仍需用户确认。"
     return LinkParseResult(
         "parsed", platform=platform, product_id=str(product_id), sku_id=str(sku_id) if sku_id else None,
         canonical_url=raw_url,
-        message="已识别平台和商品编号；商品名称、SKU、价格仍需用户确认或由授权数据源补全。",
+        message=message,
         **hints,
     )

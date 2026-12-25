@@ -1,6 +1,7 @@
 import unittest
+from unittest import mock
 
-from apps.catalog.services.link_parser import parse_product_link
+from apps.catalog.services.link_parser import lookup_pdd_share_goods_id, parse_product_link
 
 
 class LinkParserTests(unittest.TestCase):
@@ -70,6 +71,53 @@ class LinkParserTests(unittest.TestCase):
 
     def test_missing_url_is_invalid(self):
         self.assertEqual(parse_product_link("没有链接").status, "invalid")
+
+    def test_pdd_share_code_is_not_fetched_by_default(self):
+        with mock.patch("apps.catalog.services.link_parser.lookup_pdd_share_goods_id") as lookup:
+            result = parse_product_link("https://mobile.yangkeduo.com/goods2.html?ps=Halg5e0hcS")
+        lookup.assert_not_called()
+        self.assertEqual(result.status, "needs_confirmation")
+        self.assertEqual(result.platform, "pdd")
+
+    def test_pdd_share_code_resolves_goods_id_when_enabled(self):
+        url = "https://mobile.yangkeduo.com/goods2.html?ps=Halg5e0hcS"
+        with mock.patch(
+            "apps.catalog.services.link_parser.lookup_pdd_share_goods_id",
+            return_value="1043774606306",
+        ) as lookup:
+            result = parse_product_link(url, allow_share_lookup=True)
+        lookup.assert_called_once_with(url)
+        self.assertEqual(result.status, "parsed")
+        self.assertEqual(result.platform, "pdd")
+        self.assertEqual(result.product_id, "1043774606306")
+        self.assertIn("分享码", result.message)
+
+    def test_pdd_share_code_failure_falls_back_to_needs_confirmation(self):
+        with mock.patch(
+            "apps.catalog.services.link_parser.lookup_pdd_share_goods_id", return_value=None
+        ):
+            result = parse_product_link(
+                "https://mobile.yangkeduo.com/goods2.html?ps=Halg5e0hcS", allow_share_lookup=True
+            )
+        self.assertEqual(result.status, "needs_confirmation")
+        self.assertIn("分享码", result.message)
+
+    def test_pdd_share_lookup_only_runs_for_ps_links_without_goods_id(self):
+        for url in (
+            "https://mobile.yangkeduo.com/goods2.html?goods_id=998877",
+            "https://item.taobao.com/item.htm?id=123456789",
+            "https://example.com/goods2.html?ps=Halg5e0hcS",
+            "https://mobile.yangkeduo.com/other?ps=Halg5e0hcS",
+        ):
+            with mock.patch("apps.catalog.services.link_parser.lookup_pdd_share_goods_id") as lookup:
+                parse_product_link(url, allow_share_lookup=True)
+            lookup.assert_not_called()
+
+    def test_pdd_share_lookup_rejects_non_pdd_and_http_without_network(self):
+        self.assertIsNone(lookup_pdd_share_goods_id("http://mobile.yangkeduo.com/goods2.html?ps=abc"))
+        self.assertIsNone(lookup_pdd_share_goods_id("https://yangkeduo.com.evil.example/goods2.html?ps=abc"))
+        self.assertIsNone(lookup_pdd_share_goods_id("https://mobile.yangkeduo.com/goods2.html?goods_id=1"))
+        self.assertIsNone(lookup_pdd_share_goods_id("https://mobile.yangkeduo.com/goods2.html"))
 
 
 if __name__ == "__main__":

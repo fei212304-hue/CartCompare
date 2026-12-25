@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — 拼多多分享码链接展开
+
+- 反馈：`https://mobile.yangkeduo.com/goods2.html?ps=Halg5e0hcS` 识别不到商品编号。原因是 `ps` 为拼多多不透明分享码，URL 中不含 `goods_id`；实测该链接返回 `HTTP 307`，`Location` 带 `goods_id=1043774606306`。
+- `link_parser` 新增 `lookup_pdd_share_goods_id`：仅对白名单拼多多域名（`*.yangkeduo.com` / `*.pinduoduo.com` / `*.pdd.com`）、路径为 `/goods*.html`、含 `ps` 且无 `goods_id` 的链接，发一次不跟随跳转的 HTTPS GET，只从 `Location` 解析 `goods_id`；不读页面正文、仅 HTTPS、超时 5 秒、遵循系统代理环境变量，失败回退为提示手动填写。
+- `parse_product_link(..., allow_share_lookup=False)` 默认保持离线；`/api/links/parse/` 开启该开关。实测该链接解析为 `parsed / pdd / product_id=1043774606306`；带分享文案时标题与价格提示照常提取。
+- 测试：新增 5 个解析单测（默认不联网、成功展开、失败回退、仅 `ps` 链接触发、非白名单/非 HTTPS 拒绝且不联网）与 1 个 API 用例，共 **73 项通过**（48 项纯 Python + 25 项 Django）。
+
 ## 2026-12-25 — 链接识别方案实测与分享文案预填
 
 - 三种"粘贴链接自动识别商品信息"方案实测（详见 `docs/LINK_INFO_EVALUATION.md`）：
