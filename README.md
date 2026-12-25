@@ -47,7 +47,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py test
 ```
 
-不依赖 Django 的纯业务逻辑单测（39 项）：
+不依赖 Django 的纯业务逻辑单测（43 项）：
 
 ```powershell
 python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer -v
@@ -61,11 +61,11 @@ npm run typecheck
 npm run build
 ```
 
-最近一次验证记录见 `docs/STATUS.md`。当前后端共 62 项测试（39 项纯 Python + 23 项 Django 测试），全部通过；前端类型检查与生产构建通过，`frontend/package-lock.json` 已提交。
+最近一次验证记录见 `docs/STATUS.md`。当前后端共 67 项测试（43 项纯 Python + 24 项 Django 测试），全部通过；前端类型检查与生产构建通过，`frontend/package-lock.json` 已提交。
 
 ## 当前功能边界
 
-1. 链接解析仅识别平台域名及部分商品编号；不请求、爬取或展开平台网页及短链接。
+1. 链接解析只读取用户粘贴的文本：识别平台域名及部分商品编号，并从分享文案（如 `「商品名」`、`到手价¥89.90`）提取标题与价格提示供预填，仍需用户核对；不请求、爬取或展开平台网页及短链接。三种识别方案的实测对比见 `docs/LINK_INFO_EVALUATION.md`。
 2. 商品名称、SKU、规格、价格、优惠资格由用户确认；正式平台数据需要接入平台允许的授权 API。
 3. 单个比较项最多支持 12 条额外优惠规则；多券叠加要求所有被选规则显式允许叠加且不在同一互斥组。凑单算法只使用用户手动提供的候选商品。
 4. Token 鉴权为 DRF 默认 `Token` 模型（每用户一个 Token）：多端登录共用同一 Token，登出会失效全部设备。仅适合本地/内网 MVP，直接上公网前需换短期令牌或 HttpOnly Cookie，并补齐邮箱验证、密码重置、账号注销、隐私政策等。
@@ -85,6 +85,7 @@ npm run build
 - `docs/product-intro/`：产品介绍演示文稿（`CartCompare产品介绍.pptx`）、版式设计说明 `DESIGN.md`、讲稿 `STORY.md` 及 `slides/` 源文件与界面截图 `assets/`
 - `docs/STATUS.md`：当前能力、最近验证记录与已知限制
 - `docs/CHANGELOG.md`：变更记录
+- `docs/LINK_INFO_EVALUATION.md`：分享文案预填、淘宝官方 API、直接抓取三种商品识别方案的实测对比
 - `backend/docs/API_EXAMPLES.md`：API 请求示例
 - `backend/docs/PROMOTION_RULES.md`、`backend/docs/CART_OPTIMIZER.md`：优惠与凑单规则
 - `backend/docs/DATA_MODEL.md`、`backend/docs/FRONTEND_INTEGRATION.md`

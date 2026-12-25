@@ -198,18 +198,25 @@ function applyParseResult(parsed: ParseResult, raw: string) {
   draft.external_product_id = parsed.product_id || ''
   draft.sku_id = parsed.sku_id || ''
   draft.spec_text = ''
+  if (parsed.title_hint) draft.title = parsed.title_hint
+  const hintedPrice = Number(parsed.price_hint)
+  if (parsed.price_hint && Number.isFinite(hintedPrice) && hintedPrice > 0) draft.unit_price = hintedPrice
+  const hintParts: string[] = []
+  if (parsed.title_hint) hintParts.push(`商品名称「${parsed.title_hint}」`)
+  if (parsed.price_hint) hintParts.push(`价格 ¥${parsed.price_hint}`)
+  const hintNote = hintParts.length ? ` 已从分享文案预填${hintParts.join('、')}，请核对后再确认。` : ''
   if (parsed.status === 'parsed') {
     parseStatus.value = 'success'
-    parseMessage.value = `${platformLabels[draft.platform]}链接已识别，商品编号：${parsed.product_id}。商品名称、SKU 规格和价格仍需确认。`
+    parseMessage.value = `${platformLabels[draft.platform]}链接已识别，商品编号：${parsed.product_id}。${hintNote || '商品名称、SKU 规格和价格仍需确认。'}`
   } else if (parsed.status === 'needs_resolution') {
     parseStatus.value = 'warning'
-    parseMessage.value = parsed.message
+    parseMessage.value = parsed.message + hintNote
   } else if (parsed.status === 'needs_confirmation') {
     parseStatus.value = 'warning'
-    parseMessage.value = parsed.message
+    parseMessage.value = parsed.message + hintNote
   } else {
     parseStatus.value = 'warning'
-    parseMessage.value = `${parsed.message} 可以切换为手动录入继续比较。`
+    parseMessage.value = `${parsed.message} 可以切换为手动录入继续比较。${hintNote}`
     draft.platform = parsed.platform || 'manual'
   }
 }
@@ -551,7 +558,7 @@ onMounted(async () => {
         <button class="nav-button" :class="{ active: page === 'history' }" @click="go('history')"><span>◷</span>历史记录</button>
         <div class="sidebar-tip">
           <strong>数据说明</strong>
-          <p>目前只解析链接中的平台和商品编号，不抓取实时售价。SKU、价格、优惠资格仍需核验。</p>
+          <p>链接解析只读取你粘贴的文字：识别平台与商品编号，并从分享文案预填「商品名」和价格，不抓取实时售价。SKU、规格与优惠资格仍需核验。</p>
         </div>
       </aside>
 
@@ -565,14 +572,14 @@ onMounted(async () => {
           <div class="intro-grid">
             <section class="panel link-panel">
               <div class="panel-title-row"><div><h2>添加商品链接</h2><p>每行一条链接，也可以粘贴包含商品链接的分享文案。</p></div><span class="panel-symbol">↗</span></div>
-              <el-input v-model="linkText" type="textarea" :rows="4" resize="none" placeholder="https://item.jd.com/100012345678.html&#10;粘贴淘宝、天猫、京东或拼多多商品详情链接" />
+              <el-input v-model="linkText" type="textarea" :rows="4" resize="none" placeholder="https://item.jd.com/100012345678.html&#10;或粘贴完整分享文案，如：【京东】链接 「商品名称」 到手价¥89.90" />
               <div class="platform-badges"><span class="platform-badge taobao">淘宝 / 天猫</span><span class="platform-badge jd">京东</span><span class="platform-badge pdd">拼多多</span></div>
               <div class="row-actions"><el-button type="primary" :loading="parsing" @click="parseLink">识别商品链接</el-button><el-button @click="openManualDraft">手动添加商品</el-button></div>
-              <div class="micro-hint">识别成功不代表已经获取实时价格。系统会要求你核对 SKU、规格和售价。</div>
+              <div class="micro-hint">分享文案中的「商品名」和价格会自动预填；系统不抓取实时售价，仍需你核对 SKU、规格和售价。</div>
             </section>
             <section class="panel guidance-panel">
               <h2>识别流程说明</h2><p class="panel-subtitle">自动识别失败，也可以继续完成比较。</p>
-              <div class="guidance-item"><span class="guidance-icon blue">⌕</span><div><strong>链接解析</strong><p>识别平台、商品链接和可提取的商品编号。</p></div></div>
+              <div class="guidance-item"><span class="guidance-icon blue">⌕</span><div><strong>链接解析</strong><p>识别平台、商品链接与商品编号，并从分享文案预填标题、价格。</p></div></div>
               <div class="guidance-item"><span class="guidance-icon green">✓</span><div><strong>信息确认</strong><p>补充实际 SKU、商品售价、包装净含量。</p></div></div>
               <div class="guidance-item"><span class="guidance-icon amber">￥</span><div><strong>规则计算</strong><p>按当前填写的优惠资格、运费和包邮条件计算。</p></div></div>
             </section>

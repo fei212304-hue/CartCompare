@@ -66,6 +66,8 @@ export interface ParseResult {
   sku_id: string | null
   canonical_url: string | null
   message: string
+  title_hint: string | null
+  price_hint: string | null
 }
 
 export interface ComparisonItem {

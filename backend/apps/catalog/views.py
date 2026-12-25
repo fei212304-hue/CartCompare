@@ -13,10 +13,13 @@ class LinkParseAPIView(APIView):
     authentication_classes = []
 
     def post(self, request):
-        value = request.data.get("url") or request.data.get("share_text") or ""
-        if not isinstance(value, str) or not value.strip():
+        parts = [
+            item for item in (request.data.get("url"), request.data.get("share_text"))
+            if isinstance(item, str) and item.strip()
+        ]
+        if not parts:
             return Response({"detail": "请提供 url 或 share_text。"}, status=status.HTTP_400_BAD_REQUEST)
-        return Response(parse_product_link(value).to_dict())
+        return Response(parse_product_link("\n".join(parts)).to_dict())
 
 
 class ProductListCreateAPIView(generics.ListCreateAPIView):

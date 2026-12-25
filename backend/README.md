@@ -95,13 +95,13 @@ Django Admin：`http://127.0.0.1:8000/admin/`（先执行 `python manage.py crea
 
 ## 测试
 
-纯业务逻辑测试（39 项，不依赖 Django）：
+纯业务逻辑测试（43 项，不依赖 Django）：
 
 ```bash
 python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer -v
 ```
 
-Django 项目检查与全量测试（需先安装 `requirements.txt`，共 62 项：39 项纯 Python + 23 项 Django 测试）：
+Django 项目检查与全量测试（需先安装 `requirements.txt`，共 67 项：43 项纯 Python + 24 项 Django 测试）：
 
 ```bash
 python manage.py check
@@ -119,7 +119,7 @@ apps/catalog/       商品、SKU、链接解析
 apps/comparisons/   比价清单、比较项、优惠与价格计算、凑单
 apps/providers/     淘宝官方 API 客户端与平台状态
 config/             Django 项目配置
-tests/              纯业务逻辑单元测试（39 项）
+tests/              纯业务逻辑单元测试（43 项）
 docs/               API 示例、业务规则与部署说明
 ```
 
