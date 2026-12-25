@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CartCompare｜真实到手价比较</title>
+<style>
+:root{
+  --bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#728096;--line:#e7ebf2;
+  --brand:#315efb;--brand2:#2449d8;--soft:#edf2ff;--green:#16865b;--greenbg:#e9f8f1;
+  --amber:#a96509;--amberbg:#fff4df;--red:#b83b45;--redbg:#fff0f1;
+  --shadow:0 12px 35px rgba(28,45,85,.07);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.4px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#426cff,#2545d4);color:#fff;display:grid;place-items:center;font-weight:900}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:0}
+.top-right{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:12px}
+.pill{padding:6px 10px;border-radius:999px;background:#f2f5fa;color:#53627a}
+.shell{max-width:1240px;margin:28px auto;padding:0 24px;display:grid;grid-template-columns:218px minmax(0,1fr);gap:24px}
+.sidebar{align-self:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;position:sticky;top:88px}
+.navlabel{padding:10px 11px 7px;color:#9aa5b5;font-size:11px;font-weight:700;letter-spacing:.08em}
+.nav{width:100%;border:0;background:transparent;color:#647188;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;text-align:left;margin:2px 0;font-weight:600}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.nav.active{background:var(--soft);color:var(--brand)}
+.sidebar-note{margin:18px 5px 4px;padding:12px;background:#f8faff;border:1px solid #e9efff;border-radius:12px;color:#65728a;font-size:11px}
+.main{min-width:0}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:2px 0 20px}
+.eyebrow{color:var(--brand);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:25px;letter-spacing:-.7px;margin:4px 0 5px}
+.subtitle{color:var(--muted);margin:0;max-width:720px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:#35425a;border-radius:10px;padding:9px 13px;font-weight:650;box-shadow:0 1px 2px rgba(10,20,40,.02)}
+.btn:hover{border-color:#bdc9e5}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 9px;font-size:12px;border-radius:8px}
+.btn.danger{color:var(--red);border-color:#f4d3d6;background:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.cardpad{padding:19px}
+.card h2{font-size:15px;margin:0 0 5px}
+.desc{color:var(--muted);font-size:12px;margin:0 0 15px}
+.label{display:block;color:#4e5c72;font-weight:700;font-size:12px;margin:0 0 7px}
+textarea,input,select{width:100%;border:1px solid #dfe5ef;border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}
+textarea:focus,input:focus,select:focus{border-color:#8da5ff;box-shadow:0 0 0 3px #315efb14}
+textarea{resize:vertical;min-height:100px;line-height:1.55}
+.helper{font-size:11px;color:#8a96a8;margin-top:7px}
+.row{display:flex;gap:9px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field.full{grid-column:1/-1}
+.field input,.field select{height:39px}
+.platforms{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 15px}
+.platform{font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:99px;color:#68758b;background:#fff}
+.platform.taobao{color:#da5b1d;background:#fff6ef;border-color:#ffe2ce}
+.platform.jd{color:#c52d32;background:#fff1f1;border-color:#ffd9db}
+.platform.pdd{color:#d14c64;background:#fff2f5;border-color:#ffdae4}
+.callout{border-radius:12px;background:#f7f9fd;padding:12px 13px;color:#647188;font-size:12px;display:flex;gap:9px;align-items:flex-start}
+.callout b{color:#34435d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.stat .k{font-size:11px;color:var(--muted)}
+.stat .v{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:3px}
+.stat .s{font-size:10px;color:#98a3b4;margin-top:3px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.sectionhead h2{font-size:16px;margin:0}
+.count{font-size:11px;background:#f1f4f9;color:#69768b;border-radius:99px;padding:4px 8px}
+.product-list{display:grid;gap:12px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}
+.product-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.product-title{font-weight:750;font-size:14px}
+.product-meta{color:var(--muted);font-size:11px;margin-top:4px;word-break:break-all}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;border-radius:99px;padding:4px 8px;background:#f1f4f8;color:#69768a;white-space:nowrap}
+.tag.ok{background:var(--greenbg);color:var(--green)}
+.tag.warn{background:var(--amberbg);color:var(--amber)}
+.tag.bad{background:var(--redbg);color:var(--red)}
+.product-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px}
+.product-fields .field input,.product-fields .field select{height:36px;padding:8px 9px;font-size:12px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}
+.source{color:#8793a6;font-size:10px}
+.result-table{width:100%;border-collapse:collapse;min-width:670px}
+.result-table th{text-align:left;color:#8490a3;font-size:11px;font-weight:700;padding:12px;border-bottom:1px solid var(--line);background:#fafbfd}
+.result-table td{padding:13px 12px;border-bottom:1px solid #eff2f6;font-size:12px;vertical-align:middle}
+.result-table tr:last-child td{border-bottom:0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.price{font-size:16px;font-weight:800}
+.subprice{font-size:10px;color:#8490a3;margin-top:2px}
+.rank{font-weight:800;color:var(--green)}
+.winner{background:#f4fbf7}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.breakdown .mini{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.mini .k{font-size:11px;color:var(--muted)}
+.mini .v{font-weight:800;font-size:18px;margin-top:5px}
+.history-item{padding:15px 16px;border-bottom:1px solid #eff2f6;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.history-item:last-child{border:0}
+.empty{text-align:center;padding:38px 18px;color:var(--muted)}
+.empty .big{font-size:28px;margin-bottom:8px}
+.footer{color:#9aa4b4;font-size:10px;text-align:center;margin:22px 0 8px}
+.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:#101a2c66;display:grid;place-items:center;padding:20px;z-index:10}
+.modal{width:min(540px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 25px 70px #11182740}
+.modal h2{margin:0 0 5px;font-size:18px}
+.modal p{margin:0 0 17px;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);z-index:20;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1}
+@media(max-width:900px){.shell{grid-template-columns:1fr;margin:16px auto}.sidebar{position:static;display:flex;gap:5px;overflow:auto}.navlabel,.sidebar-note{display:none}.nav{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}.product-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topbar{padding:0 15px}.top-right .pill{display:none}.shell{padding:0 13px}.pagehead{display:block}.pagehead .actions{margin-top:13px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.breakdown{grid-template-columns:1fr}.product-fields{grid-template-columns:1fr 1fr}.product-fields .field:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">C</div><div>CartCompare<small>真实到手价比较工具</small></div></div>
+    <div class="top-right"><span class="pill">MVP 交互原型</span><span>数据仅保存在当前浏览器</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="navlabel">工作台</div>
+      <button class="nav active" data-page="compare"><span class="ico">⌕</span>开始比较</button>
+      <button class="nav" data-page="products"><span class="ico">▦</span>商品方案</button>
+      <button class="nav" data-page="results"><span class="ico">▤</span>比较结果</button>
+      <button class="nav" data-page="history"><span class="ico">◷</span>历史记录</button>
+      <div class="sidebar-note">价格来源说明<br>当前原型只解析链接结构，不连接电商平台、不抓取实时价格。请核对 SKU、优惠资格和结算价。</div>
+    </aside>
+    <main class="main">
+      <section id="page-compare">
+        <div class="pagehead">
+          <div><div class="eyebrow">PRICE WORKSPACE</div><h1>比较真实到手价</h1><p class="subtitle">粘贴商品链接，确认规格与价格，再把优惠和运费放进同一套计算规则。</p></div>
+          <div class="actions"><button class="btn" id="sampleBtn">载入示例</button><button class="btn primary" id="newBtn">新建比较</button></div>
+        </div>
+        <div class="grid">
+          <div class="card cardpad">
+            <h2>添加商品链接</h2>
+            <p class="desc">支持识别淘宝、天猫、京东、拼多多的常见商品链接格式。</p>
+            <label class="label" for="urlInput">商品链接 / 分享文案（每行一条）</label>
+            <textarea id="urlInput" placeholder="例如：https://item.jd.com/100012345678.html&#10;也可以粘贴包含商品链接的分享文案"></textarea>
+            <div class="platforms"><span class="platform taobao">淘宝 / 天猫</span><span class="platform jd">京东</span><span class="platform pdd">拼多多</span></div>
+            <div class="row wrap">
+              <button class="btn primary" id="parseBtn">识别并添加</button>
+              <button class="btn" id="manualBtn">手动添加商品</button>
+            </div>
+            <div class="helper">说明：此原型只识别域名和商品编号。价格、SKU、优惠等信息需要确认或手动补充。</div>
+          </div>
+          <div class="card cardpad">
+            <h2>识别能力说明</h2>
+            <p class="desc">优先识别可公开解析的商品链接，不会绕过登录、验证码或平台访问控制。</p>
+            <div class="callout"><span>ⓘ</span><div><b>识别成功 ≠ 已获得实时价格。</b><br>短链、跳转链接和需要登录的页面可能无法自动解析，建议复制最终商品详情链接。</div></div>
+            <div style="height:12px"></div>
+            <div class="callout"><span>✓</span><div><b>解析失败也能继续。</b><br>可手动填写商品名、规格、售价和优惠信息，仍然可以参与比较。</div></div>
+            <div style="height:12px"></div>
+            <div class="callout"><span>⚑</span><div><b>优惠需要满足使用条件。</b><br>会员券、支付券、限时券或互斥券不应被当作人人可用的确定优惠。</div></div>
+          </div>
+        </div>
+        <div class="sectionhead"><h2>当前比较方案</h2><span class="count" id="itemCount">0 个商品方案</span></div>
+        <div class="product-list" id="compareItems"></div>
+        <div class="row between" style="margin-top:16px">
+          <span class="helper">至少添加两个方案，才能进行横向比较。</span>
+          <button class="btn primary" id="calculateBtn">计算并查看结果 →</button>
+        </div>
+      </section>
+
+      <section id="page-products" class="hidden">
+        <div class="pagehead"><div><div class="eyebrow">PRODUCT OPTIONS</div><h1>商品方案</h1><p class="subtitle">在这里确认商品规格、购买数量、售价与配送条件。</p></div><div class="actions"><button class="btn" id="productsBack">返回链接录入</button></div></div>
+        <div class="stats" id="productStats"></div>
+        <div id="productItems" class="product-list"></div>
+      </section>
+
+      <section id="page-results" class="hidden">
+        <div class="pagehead"><div><div class="eyebrow">COMPARISON REPORT</div><h1>比较结果</h1><p class="subtitle">同时比较预计支付金额与标准化单位成本。最终结算金额以平台订单页为准。</p></div><div class="actions"><button class="btn" id="recalcBtn">重新计算</button><button class="btn primary" id="saveBtn">保存本次比较</button></div></div>
+        <div class="stats" id="resultStats"></div>
+        <div class="sectionhead"><h2>方案对比</h2><span class="count">演示计算 · 人民币 CNY</span></div>
+        <div class="tablewrap"><table class="result-table"><thead><tr><th>商品 / 平台</th><th>商品金额</th><th>优惠</th><th>运费</th><th>预计支付</th><th>单位成本</th><th>支付排名</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+        <div class="sectionhead"><h2>计算说明</h2></div>
+        <div class="breakdown" id="breakdown"></div>
+        <div class="callout" style="margin-top:14px"><span>ⓘ</span><div>本结果是根据用户填写的信息进行的估算。若平台存在未填写的会员优惠、支付优惠、地区运费或结算规则，结果可能与实际订单页不同。</div></div>
+      </section>
+
+      <section id="page-history" class="hidden">
+        <div class="pagehead"><div><div class="eyebrow">SAVED COMPARISONS</div><h1>历史记录</h1><p class="subtitle">保存的比较方案仅存放在当前浏览器，可重新载入继续编辑。</p></div><div class="actions"><button class="btn danger" id="clearHistory">清空记录</button></div></div>
+        <div class="card" id="historyList"></div>
+      </section>
+      <div class="footer">CartCompare 原型 · 仅供功能验证 · 不代表淘宝、天猫、京东或拼多多官方服务</div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="modalRoot"></div>
+<script>
+const roundMoney = n => Math.round(((Number(n)||0) + Number.EPSILON) * 100 + 1e-7) / 100;
+const money = n => '¥' + roundMoney(n).toFixed(2);
+const uid = () => 'cc_' + Math.random().toString(36).slice(2,10);
+let items = [];
+let lastResults = [];
+let currentName = '我的比价清单';
+let history = (()=>{try{return JSON.parse(localStorage.getItem('cc_history') || '[]');}catch(e){return [];}})();
+
+function demoItems(){
+  return [
+    {id:uid(),platform:'淘宝',url:'https://item.taobao.com/item.htm?id=100000001',productId:'100000001',sku:'500g × 4袋',title:'洗衣凝珠（示例商品）',price:39.9,qty:1,amount:2,unit:'kg',shipping:0,freeThreshold:0,promo:'fixed',threshold:0,discount:3,cap:0,source:'示例数据 / 待核对',confirmed:false},
+    {id:uid(),platform:'京东',url:'https://item.jd.com/100000002.html',productId:'100000002',sku:'1kg × 2瓶',title:'洗衣液（示例商品）',price:35.9,qty:1,amount:2,unit:'kg',shipping:0,freeThreshold:0,promo:'threshold',threshold:30,discount:5,cap:0,source:'示例数据 / 待核对',confirmed:false},
+    {id:uid(),platform:'拼多多',url:'https://mobile.yangkeduo.com/goods.html?goods_id=100000003',productId:'100000003',sku:'500g × 5袋',title:'洗衣粉（示例商品）',price:42,qty:1,amount:2.5,unit:'kg',shipping:0,freeThreshold:0,promo:'none',threshold:0,discount:0,cap:0,source:'示例数据 / 待核对',confirmed:false}
+  ];
+}
+function parseProductLink(raw){
+  const text = raw.trim();
+  const urlMatch = text.match(/https?:\/\/[^\s，。]+/i);
+  if(!urlMatch) return {ok:false,reason:'未发现 http/https 商品链接'};
+  let u;
+  try{u=new URL(urlMatch[0].replace(/[)\]】，。]+$/g,''));}catch(e){return {ok:false,reason:'链接格式不正确'};}
+  const host=u.hostname.toLowerCase().replace(/^www\./,'');
+  let platform='',id='';
+  const isHost=(h,suffix)=>h===suffix || h.endsWith('.'+suffix);
+  if(['m.tb.cn','s.click.taobao.com','u.jd.com','p.pinduoduo.com'].includes(host)){
+    return {ok:false,short:true,reason:'识别到平台短链接，但原型不展开跳转。请复制最终商品详情页链接。',url:urlMatch[0]};
+  }
+  if(isHost(host,'taobao.com') || isHost(host,'tmall.com') || host==='detail.tmall.hk'){
+    platform=host.includes('tmall')?'天猫':'淘宝';
+    id=u.searchParams.get('id') || '';
+    if(!id){const m=(u.pathname+u.search).match(/[?&]id=(\d+)/);if(m)id=m[1];}
+  }else if(isHost(host,'jd.com') || isHost(host,'3.cn')){
+    platform='京东';
+    const m=u.pathname.match(/\/(\d+)\.html/i);
+    id=u.searchParams.get('sku') || (m?m[1]:'');
+  }else if(isHost(host,'yangkeduo.com') || isHost(host,'pinduoduo.com') || isHost(host,'pdd.com')){
+    platform='拼多多';
+    id=u.searchParams.get('goods_id') || u.searchParams.get('goodsId') || '';
+  }else{
+    return {ok:false,reason:'暂不支持该域名，请使用淘宝、天猫、京东或拼多多商品详情链接。'};
+  }
+  if(!id) return {ok:false,platform,reason:'已识别平台，但未从此链接格式中提取到商品编号。请手动填写商品信息。',url:urlMatch[0]};
+  return {ok:true,platform,productId:id,url:urlMatch[0],shareText:text};
+}
+function addParsed(raw){
+  const p=parseProductLink(raw);
+  if(!p.ok){toast(p.reason);return false;}
+  const item={id:uid(),platform:p.platform,url:p.url,productId:p.productId,sku:'待确认 SKU / 规格',title:'待确认商品信息',price:0,qty:1,amount:1,unit:'件',shipping:0,freeThreshold:0,promo:'none',threshold:0,discount:0,cap:0,source:'仅解析链接 / 待用户确认',confirmed:false};
+  items.push(item);renderItems();toast('已识别 '+p.platform+' 商品编号 '+p.productId+'，请确认商品信息');return true;
+}
+function addManual(){
+  items.push({id:uid(),platform:'手动录入',url:'',productId:'',sku:'待填写',title:'新商品方案',price:0,qty:1,amount:1,unit:'件',shipping:0,freeThreshold:0,promo:'none',threshold:0,discount:0,cap:0,source:'手动录入',confirmed:false});
+  renderItems();toast('已添加手动商品方案');
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function itemCard(x){
+  const status=x.confirmed?'<span class="tag ok">信息已确认</span>':'<span class="tag warn">待确认</span>';
+  const platformClass=x.platform==='京东'?'jd':(x.platform==='拼多多'?'pdd':'taobao');
+  return `<article class="product-card" data-id="${x.id}">
+    <div class="product-top"><div style="min-width:0"><div class="product-title">${escapeHtml(x.title||'未命名商品')}</div><div class="product-meta">${escapeHtml(x.platform)} · ${escapeHtml(x.productId||'无商品编号')} · ${escapeHtml(x.url||'手动录入')}</div></div><div class="row wrap">${status}<span class="tag ${platformClass}">${escapeHtml(x.platform)}</span></div></div>
+    <div class="product-fields">
+      <div class="field"><label class="label">商品名称</label><input data-k="title" value="${escapeHtml(x.title)}" placeholder="例如：洗衣液 2kg"></div>
+      <div class="field"><label class="label">售价（元）</label><input data-k="price" type="number" min="0" step="0.01" value="${x.price||''}" placeholder="必填"></div>
+      <div class="field"><label class="label">购买包数</label><input data-k="qty" type="number" min="1" step="1" value="${x.qty}"></div>
+      <div class="field"><label class="label">每包净含量</label><input data-k="amount" type="number" min="0.001" step="0.001" value="${x.amount}"></div>
+      <div class="field"><label class="label">规格描述 / SKU</label><input data-k="sku" value="${escapeHtml(x.sku)}" placeholder="例如：500g×2袋"></div>
+      <div class="field"><label class="label">计量单位</label><select data-k="unit">${['g','kg','ml','L','件'].map(v=>`<option ${x.unit===v?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="field"><label class="label">运费（元）</label><input data-k="shipping" type="number" min="0" step="0.01" value="${x.shipping}"></div>
+      <div class="field"><label class="label">满额包邮门槛（元）</label><input data-k="freeThreshold" type="number" min="0" step="0.01" value="${x.freeThreshold}"></div>
+      <div class="field"><label class="label">优惠类型</label><select data-k="promo"><option value="none" ${x.promo==='none'?'selected':''}>无优惠</option><option value="fixed" ${x.promo==='fixed'?'selected':''}>直接减金额</option><option value="threshold" ${x.promo==='threshold'?'selected':''}>满额减</option><option value="percent" ${x.promo==='percent'?'selected':''}>折扣优惠</option></select></div>
+      <div class="field"><label class="label">优惠门槛（元）</label><input data-k="threshold" type="number" min="0" step="0.01" value="${x.threshold}"></div>
+      <div class="field"><label class="label">优惠金额 / 减免比例（%）</label><input data-k="discount" type="number" min="0" step="0.01" value="${x.discount}"></div>
+      <div class="field"><label class="label">优惠封顶金额（元）</label><input data-k="cap" type="number" min="0" step="0.01" value="${x.cap}"></div>
+    </div>
+    <div class="helper">折扣优惠按减免比例填写，例如 9 折请填 10；满减门槛以平台优惠规则为准。</div>
+    <div class="product-bottom"><span class="source">${escapeHtml(x.source)}</span><div class="row"><button class="btn small" data-action="confirm">确认信息</button><button class="btn small danger" data-action="delete">删除</button></div></div>
+  </article>`;
+}
+function renderItems(){
+  document.getElementById('compareItems').innerHTML=items.length?items.map(itemCard).join(''):'<div class="card empty"><div class="big">▦</div>还没有商品方案。粘贴商品链接或手动添加商品开始比较。</div>';
+  document.getElementById('itemCount').textContent=items.length+' 个商品方案';
+  document.getElementById('productItems').innerHTML=items.length?items.map(itemCard).join(''):'<div class="card empty">暂无商品方案</div>';
+  document.querySelectorAll('.product-card').forEach(card=>{
+    card.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{
+      const x=items.find(i=>i.id===card.dataset.id);if(!x)return;
+      const k=el.dataset.k;let v=el.value;
+      if(['price','qty','amount','shipping','freeThreshold','threshold','discount','cap'].includes(k))v=Number(v)||0;
+      x[k]=v;x.confirmed=false;x.source='用户编辑 / 待确认';
+      const titleNode=card.querySelector('.product-title');if(titleNode)titleNode.textContent=x.title||'未命名商品';
+      const statusNode=card.querySelector('.tag.ok,.tag.warn');if(statusNode){statusNode.className='tag warn';statusNode.textContent='待确认';}
+      const sourceNode=card.querySelector('.source');if(sourceNode)sourceNode.textContent=x.source;
+    }));
+    card.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{
+      const x=items.find(i=>i.id===card.dataset.id);if(!x)return;
+      if(btn.dataset.action==='delete'){items=items.filter(i=>i.id!==x.id);renderItems();toast('已删除商品方案');}
+      else{x.confirmed=true;x.source='用户已确认';renderItems();toast('商品信息已确认');}
+    }));
+  });
+}
+function normalizedQuantity(x){
+  const count=Math.max(1,Number(x.qty)||1),amount=Math.max(0,Number(x.amount)||0);
+  const factor={g:1,kg:1000,ml:1,L:1000,'件':1}[x.unit]||1;
+  return count*amount*factor;
+}
+function unitLabel(x){return x.unit==='kg'||x.unit==='g'?'每100g':x.unit==='L'||x.unit==='ml'?'每100ml':'每件';}
+function calc(x){
+  const subtotal=roundMoney((Number(x.price)||0)*(Number(x.qty)||0));
+  let d=0;const threshold=Number(x.threshold)||0,val=Number(x.discount)||0,cap=Number(x.cap)||0;
+  if(x.promo==='fixed')d=val;
+  if(x.promo==='threshold' && subtotal>=threshold)d=val;
+  if(x.promo==='percent' && subtotal>=threshold)d=subtotal*val/100;
+  if(cap>0)d=Math.min(d,cap);
+  d=roundMoney(Math.min(Math.max(0,d),subtotal));
+  const ship=(Number(x.freeThreshold)>0 && subtotal>=Number(x.freeThreshold))?0:roundMoney(Number(x.shipping)||0);
+  const total=roundMoney(Math.max(0,subtotal-d+ship));
+  const q=normalizedQuantity(x);
+  const multiplier=(x.unit==='kg'||x.unit==='g'||x.unit==='L'||x.unit==='ml')?100:1;
+  return {subtotal,discount:d,shipping:ship,total,quantity:q,unitCost:q>0?total/q*multiplier:null,unitLabel:unitLabel(x),valid:subtotal>0&&q>0};
+}
+function compute(){
+  const valid=items.filter(x=>calc(x).valid);
+  if(valid.length<2){toast('请至少填写两个售价和有效规格，再进行比较');return false;}
+  lastResults=valid.map(x=>({item:x,calc:calc(x)}));
+  lastResults.sort((a,b)=>a.calc.total-b.calc.total);
+  renderResults();return true;
+}
+function renderResults(){
+  const r=lastResults;if(!r.length)return;
+  const cheapest=r.reduce((a,b)=>a.calc.total<=b.calc.total?a:b);
+  const bestUnit=r.filter(x=>x.calc.unitCost!==null).reduce((a,b)=>a.calc.unitCost<=b.calc.unitCost?a:b);
+  document.getElementById('resultStats').innerHTML=`
+    <div class="stat"><div class="k">最低预计支付</div><div class="v">${money(cheapest.calc.total)}</div><div class="s">${escapeHtml(cheapest.item.platform)} · ${escapeHtml(cheapest.item.title)}</div></div>
+    <div class="stat"><div class="k">最低单位成本</div><div class="v">${money(bestUnit.calc.unitCost)}</div><div class="s">${escapeHtml(bestUnit.item.platform)} · ${bestUnit.calc.unitLabel}</div></div>
+    <div class="stat"><div class="k">参与比较方案</div><div class="v">${r.length} 个</div><div class="s">按当前已填写信息计算</div></div>`;
+  document.getElementById('resultRows').innerHTML=r.map((x,i)=>`<tr class="${x===cheapest?'winner':''}">
+    <td><b>${escapeHtml(x.item.title)}</b><div class="subprice">${escapeHtml(x.item.platform)} · ${escapeHtml(x.item.sku)}</div></td>
+    <td>${money(x.calc.subtotal)}</td><td style="color:var(--green)">-${money(x.calc.discount)}</td><td>${money(x.calc.shipping)}</td>
+    <td><div class="price">${money(x.calc.total)}</div><div class="subprice">${x===cheapest?'最低支付方案':''}</div></td>
+    <td><b>${money(x.calc.unitCost)}</b><div class="subprice">${x.calc.unitLabel}</div></td>
+    <td class="${i===0?'rank':''}">${i+1}</td>
+  </tr>`).join('');
+  document.getElementById('breakdown').innerHTML=r.map(x=>`<div class="mini"><div class="k">${escapeHtml(x.item.platform)} · ${escapeHtml(x.item.title)}</div><div class="v">${money(x.calc.total)}</div><div class="helper">商品 ${money(x.calc.subtotal)} − 优惠 ${money(x.calc.discount)} + 运费 ${money(x.calc.shipping)}</div><div class="helper">${x.calc.quantity} 标准单位 · ${money(x.calc.unitCost)} ${x.calc.unitLabel}</div></div>`).join('');
+}
+function showPage(page){
+  ['compare','products','results','history'].forEach(p=>document.getElementById('page-'+p).classList.toggle('hidden',p!==page));
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  if(page==='products')document.getElementById('productStats').innerHTML=`<div class="stat"><div class="k">商品方案</div><div class="v">${items.length}</div><div class="s">当前比较清单</div></div><div class="stat"><div class="k">已确认</div><div class="v">${items.filter(x=>x.confirmed).length}</div><div class="s">信息已核对的商品</div></div><div class="stat"><div class="k">待确认</div><div class="v">${items.filter(x=>!x.confirmed).length}</div><div class="s">请核对 SKU、售价和优惠</div></div>`;
+  if(page==='results' && !lastResults.length)compute();
+  if(page==='history')renderHistory();
+}
+function saveHistory(){
+  if(!lastResults.length&&!compute())return;
+  const snap={id:uid(),name:currentName,createdAt:new Date().toLocaleString('zh-CN'),items:JSON.parse(JSON.stringify(items)),results:lastResults.map(r=>({title:r.item.title,platform:r.item.platform,total:r.calc.total,unitCost:r.calc.unitCost,unitLabel:r.calc.unitLabel}))};
+  history.unshift(snap);history=history.slice(0,30);try{localStorage.setItem('cc_history',JSON.stringify(history));}catch(e){}renderHistory();toast('本次比较已保存到当前浏览器');
+}
+function renderHistory(){
+  const root=document.getElementById('historyList');
+  if(!history.length){root.innerHTML='<div class="empty"><div class="big">◷</div>还没有保存记录。完成一次价格比较后，可以保存结果。</div>';return;}
+  root.innerHTML=history.map(h=>`<div class="history-item"><div><b>${escapeHtml(h.name)}</b><div class="helper">${escapeHtml(h.createdAt)} · ${h.items.length} 个商品方案</div><div class="helper">${h.results.slice(0,3).map(x=>escapeHtml(x.platform)+' '+money(x.total)).join('　')}</div></div><div class="row"><button class="btn small" data-load="${h.id}">载入</button><button class="btn small danger" data-remove="${h.id}">删除</button></div></div>`).join('');
+  root.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const h=history.find(x=>x.id===b.dataset.load);if(h){items=JSON.parse(JSON.stringify(h.items));renderItems();showPage('compare');toast('已载入历史方案');}});
+  root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{history=history.filter(x=>x.id!==b.dataset.remove);try{localStorage.setItem('cc_history',JSON.stringify(history));}catch(e){}renderHistory();});
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+function modalManual(){
+  document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal"><h2>手动添加商品方案</h2><p>适用于链接无法识别、短链接或商品页面信息暂时无法补全的情况。</p><div class="formgrid">
+    <div class="field"><label class="label">平台</label><select id="mPlatform"><option>淘宝</option><option>天猫</option><option>京东</option><option>拼多多</option><option>其他</option></select></div>
+    <div class="field"><label class="label">商品名称</label><input id="mTitle" placeholder="例如：洗衣液"></div>
+    <div class="field full"><label class="label">商品链接（可选）</label><input id="mUrl" placeholder="https://..."></div>
+  </div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" id="cancelManual">取消</button><button class="btn primary" id="createManual">添加商品</button></div></div></div>`;
+  document.getElementById('cancelManual').onclick=()=>document.getElementById('modalRoot').innerHTML='';
+  document.getElementById('backdrop').onclick=e=>{if(e.target.id==='backdrop')document.getElementById('modalRoot').innerHTML='';};
+  document.getElementById('createManual').onclick=()=>{
+    const platform=document.getElementById('mPlatform').value,title=document.getElementById('mTitle').value.trim()||'新商品方案',url=document.getElementById('mUrl').value.trim();
+    items.push({id:uid(),platform,url,productId:'',sku:'待填写',title,price:0,qty:1,amount:1,unit:'件',shipping:0,freeThreshold:0,promo:'none',threshold:0,discount:0,cap:0,source:'手动录入 / 待确认',confirmed:false});
+    document.getElementById('modalRoot').innerHTML='';renderItems();toast('已添加，请填写售价和规格');
+  };
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('parseBtn').onclick=()=>{
+  const lines=document.getElementById('urlInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){toast('请先粘贴商品链接或分享文案');return;}
+  let n=0;lines.forEach(line=>{if(addParsed(line))n++;});
+  if(n)document.getElementById('urlInput').value='';
+};
+document.getElementById('manualBtn').onclick=modalManual;
+document.getElementById('sampleBtn').onclick=()=>{items=demoItems();renderItems();toast('已载入三组演示商品，请查看或修改数据');};
+document.getElementById('newBtn').onclick=()=>{items=[];lastResults=[];renderItems();showPage('compare');toast('已新建比较清单');};
+document.getElementById('calculateBtn').onclick=()=>{if(compute())showPage('results');};
+document.getElementById('recalcBtn').onclick=()=>{if(compute())toast('已按当前信息重新计算');};
+document.getElementById('saveBtn').onclick=saveHistory;
+document.getElementById('clearHistory').onclick=()=>{if(confirm('确定清空当前浏览器保存的全部历史记录吗？')){history=[];try{localStorage.removeItem('cc_history');}catch(e){}renderHistory();}};
+document.getElementById('productsBack').onclick=()=>showPage('compare');
+items=demoItems();renderItems();
+</script>
+</body>
+</html>

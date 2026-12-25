@@ -1,0 +1,31 @@
+# Changelog
+
+## 2026-12-25 — 评审修复
+
+### 修复（P0，影响金额正确性或接口可用性）
+- **固定金额优惠遵守门槛**：`fixed` 类型优惠现在先判断门槛是否满足（`promotion_engine.py`、`price_engine.py`），未达门槛不再直接减钱。
+- **优惠券字段数值校验**：额外/主优惠的 `threshold`、`value`、`max_discount` 显式声明 `min_value=0`；`percent` 时 `value≤100`；负值返回 400 而非 500 或脏数据。
+- **金额输出类型统一**：`calculate` 返回的 `subtotal/discount/shipping/other_fees/total` 为两位小数字符串，`unit_cost` 为四位小数字符串，`quantity_total` 为字符串，`applied_promotions[].discount` 同样格式化，与前端类型定义及其他接口一致。
+- **删除商品/用户不再 500**：`ComparisonItem.product_variant` 改为可空 `SET_NULL`（迁移 `0004`），并新增 `product_external_id_snapshot`、`sku_id_snapshot` 快照字段（含历史数据回填）；删除商品后比较项保留快照可继续计算。
+- **前端封顶/包邮门槛可清空**：移除 Element Plus `el-input-number` 不支持的 `clearable`，改为"不封顶 / 不启用"按钮设置 `null`。
+- **包邮门槛 0 语义**：`free_shipping_threshold=0` 表示无门槛包邮（填写即按门槛判断）；`null` 表示不启用包邮规则。
+- 其他小修复：比较清单支持重命名（PATCH）与删除（DELETE）；添加/修改比较项后刷新清单 `updated_at`；`price_source` 客户端可提交值保持为 `user_input` / `checkout_page` / `estimated`（`official_api` 仅保留给后端授权数据导入，避免用户把手工录入标成官方数据）。
+
+### 安全与部署配置
+- `BrowsableAPIRenderer` 仅在 `DEBUG=True` 时启用；生产仅返回 JSON。
+- 新增 `STATIC_ROOT`（`backend/staticfiles`）。
+- `DJANGO_TRUST_PROXY_SSL=True` 时启用 `SECURE_PROXY_SSL_HEADER`。
+- `DJANGO_SECRET_KEY` 留空或仍为示例占位值时，若 `DJANGO_DEBUG=False` 则启动报错；本地开发留空使用内置开发密钥。
+- 登录/注册限流拆分为独立 scope：`login` 20/hour、`register` 10/hour。
+- `ALLOWED_HOSTS` 默认不再包含 `testserver`（Django 测试运行器会自动加入）。
+- 环境变量示例 `.env.example` 更新：注释掉密钥占位值，新增代理 SSL 与共享缓存配置说明。
+
+### 测试
+- 新增用例覆盖：固定优惠门槛、负值/超 100% 校验、金额字符串输出、删除商品/用户、清单重命名与删除、登出失效 Token。
+- 后端测试由 53 项增至 **62 项**（39 项纯 Python + 23 项 Django）。
+
+### 前端与文档
+- 补齐 `frontend/package-lock.json`；`npm run typecheck` 与 `npm run build` 首次验证通过。
+- 重写根 `README.md`、`frontend/README.md`，更新 `backend/README.md` 的测试数量与部署说明。
+- 新增 `docs/STATUS.md`、`docs/CHANGELOG.md`；Phase 3–5 等历史状态文档归档到 `docs/archive/`。
+- 添加 GitHub Actions CI（后端测试 + 前端类型检查与构建）。
