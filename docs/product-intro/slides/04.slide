@@ -1,0 +1,89 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+    {/* left title panel */}
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 384, height: 720, background: 'linear-gradient(170deg, #0F172A 0%, #172554 100%)' }} />
+    <Box style={{ position: 'absolute', left: 52, top: 64, width: 284, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 600, color: '#FFFFFF', opacity: 0.55, letterSpacing: 3.5, fontFamily: 'Bahnschrift' }}>THE PROBLEM</Text>
+        <Text style={{ marginTop: 14, fontSize: 46, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.25 }}>一笔订单，<br />六个变量</Text>
+        <Text style={{ marginTop: 16, fontSize: 16, color: 'rgba(255,255,255,0.72)', lineHeight: 1.6 }}>到手价不是标价，而是一条公式的结果。</Text>
+    </Box>
+
+    {/* formula card */}
+    <Box style={{ position: 'absolute', left: 52, top: 360, width: 286, padding: '20px 20px 18px', borderRadius: 14, background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.16)', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', letterSpacing: 1.5 }}>到手价公式</Text>
+        <Text style={{ marginTop: 12, fontSize: 21, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.45, fontFamily: 'Bahnschrift' }}>标价 × 数量</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.45, fontFamily: 'Bahnschrift' }}>− 有效优惠</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.45, fontFamily: 'Bahnschrift' }}>+ 运费</Text>
+        <Box style={{ height: 1, background: 'rgba(255,255,255,0.18)', marginTop: 14, marginBottom: 12 }} />
+        <Text style={{ fontSize: 15, color: 'rgba(255,255,255,0.72)', lineHeight: 1.6 }}>再加一层：把总价除以净含量，才能比较“每 100g 多少钱”。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 52, top: 614, width: 282, flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+        <Box style={{ width: 4, height: 38, background: '#10B981', borderRadius: 2, marginTop: 2 }} />
+        <Text style={{ width: 262, fontSize: 15, color: 'rgba(255,255,255,0.86)', lineHeight: 1.55 }}>漏掉任何一项，都可能得出相反的结论。</Text>
+    </Box>
+
+    {/* right content */}
+    <Box style={{ position: 'absolute', left: 436, top: 50, width: 780, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 600, color: '#2563EB', letterSpacing: 2.5, fontFamily: 'Bahnschrift' }}>SIX VARIABLES · ONE FORMULA</Text>
+        <Text style={{ marginTop: 8, fontSize: 27, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>同一件商品，六件事同时决定“到手价”</Text>
+    </Box>
+
+    {/* 2 x 3 grid */}
+    <Box style={{ position: 'absolute', left: 436, top: 138, width: 388, flexDirection: 'column' }}>
+        <Box style={{ height: 142, borderBottom: '1px solid rgba(15,23,42,0.1)', flexDirection: 'row', gap: 14 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#2563EB', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>01</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>规格换算</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>1.5kg 补充装、3kg 家庭装、1kg×2 组合装——先统一到每 100g。</Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 142, borderBottom: '1px solid rgba(15,23,42,0.1)', flexDirection: 'row', gap: 14, paddingTop: 18 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#2563EB', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>02</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>优惠门槛</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>“满 99 减 20”未达门槛不计；门槛按优惠前还是优惠后金额算？</Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 132, flexDirection: 'row', gap: 14, paddingTop: 18 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#2563EB', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>03</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>叠加与互斥</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>哪些券能同时用、哪些互斥，平台和店铺规则各不相同。</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 844, top: 138, width: 372, flexDirection: 'column' }}>
+        <Box style={{ height: 142, borderBottom: '1px solid rgba(15,23,42,0.1)', flexDirection: 'row', gap: 14 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#2563EB', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>04</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>折扣封顶</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>“8 折券”常有封顶上限，算下来可能只减几元。</Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 142, borderBottom: '1px solid rgba(15,23,42,0.1)', flexDirection: 'row', gap: 14, paddingTop: 18 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#2563EB', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>05</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>运费与包邮</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>运费 6 元、满 59 包邮；差 0.2 元，结果就不同。</Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 132, flexDirection: 'row', gap: 14, paddingTop: 18 }}>
+            <Text style={{ width: 34, fontSize: 22, fontWeight: 700, color: '#10B981', fontFamily: 'Bahnschrift', lineHeight: 1.3 }}>06</Text>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>凑单取舍</Text>
+                <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.68)', lineHeight: 1.55 }}>差 10 元到满减，加购 12.9 元解锁 15 元优惠，真的省吗？</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    {/* conclusion strip */}
+    <Box style={{ position: 'absolute', left: 436, top: 594, width: 780, height: 42, borderRadius: 10, background: 'rgba(37,99,235,0.07)', flexDirection: 'row', alignItems: 'center', padding: '0 16px', gap: 10 }}>
+        <Box style={{ width: 6, height: 20, borderRadius: 3, background: '#2563EB' }} />
+        <Text style={{ fontSize: 15, color: '#0F172A', fontWeight: 600 }}>判断：先统一单位，再按规则落位每一笔优惠与运费，才能得到可比较的“到手价”。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 436, top: 668, width: 780, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 13, color: 'rgba(15,23,42,0.45)' }}>CartCompare · 真实到手价比较工具</Text>
+        <Text style={{ fontSize: 13, color: 'rgba(15,23,42,0.45)', fontFamily: 'Bahnschrift' }}>04 / 15</Text>
+    </Box>
+</Slide>

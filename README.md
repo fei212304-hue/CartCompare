@@ -82,6 +82,7 @@ npm run build
 
 ## 文档索引
 
+- `docs/product-intro/`：产品介绍演示文稿（`CartCompare产品介绍.pptx`）、版式设计说明 `DESIGN.md`、讲稿 `STORY.md` 及 `slides/` 源文件与界面截图 `assets/`
 - `docs/STATUS.md`：当前能力、最近验证记录与已知限制
 - `docs/CHANGELOG.md`：变更记录
 - `backend/docs/API_EXAMPLES.md`：API 请求示例

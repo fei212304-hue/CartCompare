@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #0F172A 0%, #172554 60%, #1E3A8A 100%)', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', left: 760, top: -120, width: 700, height: 700, borderRadius: 350, background: 'radial-gradient(circle, rgba(37,99,235,0.4) 0%, rgba(37,99,235,0) 70%)' }} />
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 10, height: 720, background: 'linear-gradient(180deg, #2563EB 0%, rgba(37,99,235,0.1) 100%)' }} />
+
+    {/* giant numeral */}
+    <Text style={{ position: 'absolute', left: 760, top: 118, width: 520, fontSize: 430, fontWeight: 700, color: 'rgba(255,255,255,0.07)', fontFamily: 'Bahnschrift', lineHeight: 1.0, textAlign: 'right' }}>01</Text>
+    <Box style={{ position: 'absolute', left: 728, top: 300, width: 472, flexDirection: 'column', alignItems: 'flex-end' }}>
+        <Text style={{ fontSize: 84, fontWeight: 700, color: 'rgba(255,255,255,0.16)', fontFamily: 'Bahnschrift', lineHeight: 1.0 }}>CHAPTER</Text>
+        <Box style={{ width: 220, height: 2, background: 'rgba(255,255,255,0.25)', marginTop: 18 }} />
+        <Text style={{ marginTop: 18, fontSize: 15, color: 'rgba(255,255,255,0.55)', letterSpacing: 3, fontFamily: 'Bahnschrift' }}>P03–P05 · 3 PAGES</Text>
+    </Box>
+
+    {/* title block */}
+    <Box style={{ position: 'absolute', left: 96, top: 212, width: 680, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 600, color: 'rgba(255,255,255,0.6)', letterSpacing: 4, fontFamily: 'Bahnschrift' }}>CHAPTER 01 · 价格迷雾</Text>
+        <Text style={{ marginTop: 18, fontSize: 62, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.22 }}>标价便宜，<br />不等于到手便宜</Text>
+        <Text style={{ marginTop: 24, fontSize: 20, color: 'rgba(255,255,255,0.75)', lineHeight: 1.65, width: 560 }}>
+            规格、优惠、运费、凑单，任何一个变量都能改写结论。先把问题看清楚，再谈怎么算。
+        </Text>
+        <Box style={{ flexDirection: 'row', gap: 12, marginTop: 34 }}>
+            <Box style={{ padding: '7px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>规格换算</Text></Box>
+            <Box style={{ padding: '7px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>优惠门槛</Text></Box>
+            <Box style={{ padding: '7px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>运费包邮</Text></Box>
+            <Box style={{ padding: '7px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>凑单取舍</Text></Box>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 96, top: 652, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontFamily: 'Bahnschrift' }}>CartCompare · 真实到手价比较工具</Text>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', fontFamily: 'Bahnschrift' }}>03 / 15</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,110 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: '#FFFFFF', fontFamily: 'Microsoft YaHei' }}>
+    {/* A zone */}
+    <Box style={{ position: 'absolute', left: 64, top: 26, width: 1152, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 13, fontWeight: 600, color: '#2563EB', letterSpacing: 2.5, fontFamily: 'Bahnschrift' }}>REAL EXAMPLE · 三款洗衣液实测</Text>
+        <Text style={{ marginTop: 6, fontSize: 36, fontWeight: 700, color: '#0F172A', lineHeight: 1.25 }}>最低支付 ≠ 最低单位成本</Text>
+    </Box>
+
+    {/* left giant numbers */}
+    <Box style={{ position: 'absolute', left: 64, top: 138, width: 520, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#0F172A' }} />
+            <Text style={{ fontSize: 15, fontWeight: 600, color: 'rgba(15,23,42,0.65)', letterSpacing: 0.5 }}>最低预计支付</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 4 }}>
+            <Text style={{ fontSize: 104, fontWeight: 700, color: '#0F172A', fontFamily: 'Bahnschrift', lineHeight: 1.0, letterSpacing: -1 }}>¥26.90</Text>
+        </Box>
+        <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.6)', lineHeight: 1.4 }}>蓝月亮 1.5kg 补充装 · 每 100g 约 ¥1.79</Text>
+
+        <Box style={{ height: 1, background: 'rgba(15,23,42,0.1)', marginTop: 26, width: 480 }} />
+
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 22 }}>
+            <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#10B981' }} />
+            <Text style={{ fontSize: 15, fontWeight: 600, color: 'rgba(15,23,42,0.65)', letterSpacing: 0.5 }}>最低单位成本</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 2 }}>
+            <Text style={{ fontSize: 122, fontWeight: 700, color: '#10B981', fontFamily: 'Bahnschrift', lineHeight: 1.0, letterSpacing: -1 }}>¥1.73</Text>
+            <Text style={{ fontSize: 24, fontWeight: 600, color: '#10B981', fontFamily: 'Bahnschrift', marginLeft: 8, marginBottom: 16 }}>/100g</Text>
+        </Box>
+        <Text style={{ marginTop: 6, fontSize: 15, color: 'rgba(15,23,42,0.6)', lineHeight: 1.4 }}>立白 3kg 家庭装 · 到手 ¥51.82</Text>
+    </Box>
+
+    {/* vertical divider */}
+    <Box style={{ position: 'absolute', left: 608, top: 150, width: 1, height: 450, background: 'rgba(15,23,42,0.08)' }} />
+
+    {/* right comparison rows */}
+    <Box style={{ position: 'absolute', left: 648, top: 144, width: 568, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0F172A' }}>三个方案，两个“第一名”</Text>
+        <Text style={{ marginTop: 4, fontSize: 14, color: 'rgba(15,23,42,0.55)' }}>到手价与单位成本（每 100g）分别排名，结果可以不同。</Text>
+
+        {/* row 1 */}
+        <Box style={{ marginTop: 22, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 17, fontWeight: 700, color: '#0F172A' }}>蓝月亮 1.5kg 补充装</Text>
+                    <Text style={{ marginTop: 2, fontSize: 13, color: 'rgba(15,23,42,0.55)' }}>京东 · 到手 ¥26.90（无门槛券 −¥3.00）</Text>
+                </Box>
+                <Box style={{ alignItems: 'flex-end' }}>
+                    <Text style={{ fontSize: 24, fontWeight: 700, color: '#0F172A', fontFamily: 'Bahnschrift', lineHeight: 1.1 }}>¥1.79</Text>
+                    <Text style={{ fontSize: 12, color: 'rgba(15,23,42,0.5)' }}>每 100g</Text>
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 450, height: 10, borderRadius: 5, background: 'rgba(15,23,42,0.06)' }}>
+                    <Box style={{ width: 428, height: 10, borderRadius: 5, background: '#2563EB' }} />
+                </Box>
+                <Box style={{ padding: '3px 8px', borderRadius: 6, background: 'rgba(37,99,235,0.1)' }}><Text style={{ fontSize: 12, color: '#2563EB', fontWeight: 600 }}>最低支付</Text></Box>
+            </Box>
+        </Box>
+
+        {/* row 2 */}
+        <Box style={{ marginTop: 20, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 17, fontWeight: 700, color: '#0F172A' }}>立白 3kg 家庭装</Text>
+                    <Text style={{ marginTop: 2, fontSize: 13, color: 'rgba(15,23,42,0.55)' }}>淘宝 · 到手 ¥51.82（8 折券 −¥3.98 + 运费 ¥6.00）</Text>
+                </Box>
+                <Box style={{ alignItems: 'flex-end' }}>
+                    <Text style={{ fontSize: 24, fontWeight: 700, color: '#10B981', fontFamily: 'Bahnschrift', lineHeight: 1.1 }}>¥1.73</Text>
+                    <Text style={{ fontSize: 12, color: 'rgba(15,23,42,0.5)' }}>每 100g</Text>
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 450, height: 10, borderRadius: 5, background: 'rgba(15,23,42,0.06)' }}>
+                    <Box style={{ width: 414, height: 10, borderRadius: 5, background: '#10B981' }} />
+                </Box>
+                <Box style={{ padding: '3px 8px', borderRadius: 6, background: 'rgba(16,185,129,0.12)' }}><Text style={{ fontSize: 12, color: '#10B981', fontWeight: 600 }}>最低单位成本</Text></Box>
+            </Box>
+        </Box>
+
+        {/* row 3 */}
+        <Box style={{ marginTop: 20, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 17, fontWeight: 700, color: '#0F172A' }}>奥妙 1kg×2 组合装</Text>
+                    <Text style={{ marginTop: 2, fontSize: 13, color: 'rgba(15,23,42,0.55)' }}>拼多多 · 到手 ¥37.50（9 折券 −¥3.50 + 运费 ¥6.00）</Text>
+                </Box>
+                <Box style={{ alignItems: 'flex-end' }}>
+                    <Text style={{ fontSize: 24, fontWeight: 700, color: 'rgba(15,23,42,0.72)', fontFamily: 'Bahnschrift', lineHeight: 1.1 }}>¥1.88</Text>
+                    <Text style={{ fontSize: 12, color: 'rgba(15,23,42,0.5)' }}>每 100g</Text>
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 450, height: 10, borderRadius: 5, background: 'rgba(15,23,42,0.06)' }}>
+                    <Box style={{ width: 450, height: 10, borderRadius: 5, background: 'rgba(15,23,42,0.25)' }} />
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+
+    {/* insight strip */}
+    <Box style={{ position: 'absolute', left: 64, top: 606, width: 1152, height: 44, borderRadius: 10, background: 'rgba(16,185,129,0.09)', flexDirection: 'row', alignItems: 'center', padding: '0 18px', gap: 10 }}>
+        <Box style={{ padding: '3px 9px', borderRadius: 6, background: '#10B981' }}><Text style={{ fontSize: 12, fontWeight: 700, color: '#FFFFFF' }}>怎么读</Text></Box>
+        <Text style={{ fontSize: 15, color: '#0F172A' }}>多花 <span style={{ fontWeight: 700 }}>¥24.92</span> 买 3kg 家庭装，每 100g 反而便宜 <span style={{ fontWeight: 700, color: '#10B981' }}>3.7%</span>——只看支付金额，会错过真正划算的方案。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 64, top: 672, width: 1152, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: 'rgba(15,23,42,0.45)' }}>CartCompare · 真实到手价比较工具</Text>
+        <Text style={{ fontSize: 13, color: 'rgba(15,23,42,0.45)', fontFamily: 'Bahnschrift' }}>05 / 15</Text>
+    </Box>
+</Slide>

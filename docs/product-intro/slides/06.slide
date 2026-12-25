@@ -1,0 +1,37 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #0F172A 0%, #172554 60%, #1E3A8A 100%)', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', left: -180, top: 180, width: 760, height: 760, borderRadius: 380, background: 'radial-gradient(circle, rgba(37,99,235,0.38) 0%, rgba(37,99,235,0) 70%)' }} />
+    <Box style={{ position: 'absolute', right: 0, top: 0, width: 10, height: 720, background: 'linear-gradient(180deg, #10B981 0%, rgba(16,185,129,0.08) 100%)' }} />
+
+    {/* giant numeral left */}
+    <Text style={{ position: 'absolute', left: 28, top: 120, width: 540, fontSize: 430, fontWeight: 700, color: 'rgba(255,255,255,0.07)', fontFamily: 'Bahnschrift', lineHeight: 1.0 }}>02</Text>
+    <Box style={{ position: 'absolute', left: 84, top: 452, width: 440, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 58, fontWeight: 700, color: 'rgba(255,255,255,0.15)', fontFamily: 'Bahnschrift', lineHeight: 1.0, letterSpacing: 2 }}>FIVE STEPS</Text>
+        <Box style={{ width: 200, height: 2, background: 'rgba(255,255,255,0.25)', marginTop: 16 }} />
+        <Text style={{ marginTop: 14, fontSize: 15, color: 'rgba(255,255,255,0.55)', letterSpacing: 3, fontFamily: 'Bahnschrift' }}>P06–P11 · 6 PAGES</Text>
+    </Box>
+
+    {/* title block right */}
+    <Box style={{ position: 'absolute', left: 566, top: 178, width: 620, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 600, color: 'rgba(255,255,255,0.6)', letterSpacing: 4, fontFamily: 'Bahnschrift' }}>CHAPTER 02 · 核心功能</Text>
+        <Text style={{ marginTop: 16, fontSize: 60, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.24 }}>从链接到结论的<br />完整闭环</Text>
+        <Text style={{ marginTop: 20, fontSize: 20, color: 'rgba(255,255,255,0.75)', lineHeight: 1.65, width: 560 }}>
+            粘贴链接、核对信息、录入优惠、比较结果、分析凑单——五个动作，在一个工作台完成。
+        </Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 30, flexWrap: 'wrap', width: 600 }}>
+            <Box style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>01 识别</Text></Box>
+            <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>→</Text>
+            <Box style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>02 确认</Text></Box>
+            <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>→</Text>
+            <Box style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>03 优惠</Text></Box>
+            <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>→</Text>
+            <Box style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>04 结果</Text></Box>
+            <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>→</Text>
+            <Box style={{ padding: '6px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}><Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>05 凑单</Text></Box>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 566, top: 652, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontFamily: 'Bahnschrift' }}>CartCompare · 真实到手价比较工具</Text>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', fontFamily: 'Bahnschrift' }}>06 / 15</Text>
+    </Box>
+</Slide>

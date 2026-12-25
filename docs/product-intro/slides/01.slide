@@ -1,0 +1,80 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #0F172A 0%, #172554 58%, #1E3A8A 100%)', fontFamily: 'Microsoft YaHei' }}>
+    {/* soft blue glow */}
+    <Box style={{ position: 'absolute', left: 640, top: -180, width: 820, height: 820, borderRadius: 410, background: 'radial-gradient(circle, rgba(37,99,235,0.42) 0%, rgba(37,99,235,0) 70%)' }} />
+    <Box style={{ position: 'absolute', left: -160, top: 460, width: 520, height: 520, borderRadius: 260, background: 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, rgba(16,185,129,0) 70%)' }} />
+
+    {/* brand */}
+    <Box style={{ position: 'absolute', left: 64, top: 44, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Box style={{ width: 40, height: 40, borderRadius: 11, background: '#2563EB', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 24, fontWeight: 700, color: '#FFFFFF', fontFamily: 'Bahnschrift', lineHeight: 1 }}>C</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 19, fontWeight: 700, color: '#FFFFFF', fontFamily: 'Bahnschrift', letterSpacing: 0.5, lineHeight: 1.1 }}>CartCompare</Text>
+            <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', letterSpacing: 1.5, lineHeight: 1.1 }}>真实到手价比较工具</Text>
+        </Box>
+    </Box>
+
+    {/* eyebrow + title */}
+    <Box style={{ position: 'absolute', left: 64, top: 168, width: 600, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 600, color: '#FFFFFF', opacity: 0.55, letterSpacing: 3, fontFamily: 'Bahnschrift', lineHeight: 1.2 }}>PRODUCT OVERVIEW · 2026</Text>
+        <Text style={{ marginTop: 18, fontSize: 86, fontWeight: 700, color: '#FFFFFF', fontFamily: 'Bahnschrift', lineHeight: 1.0, letterSpacing: -1 }}>CartCompare</Text>
+        <Text style={{ marginTop: 14, fontSize: 46, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.25, letterSpacing: 0.5 }}>把“哪个更便宜”算清楚</Text>
+        <Text style={{ marginTop: 24, fontSize: 19, color: 'rgba(255,255,255,0.78)', lineHeight: 1.65, width: 560 }}>
+            粘贴商品链接，核对规格与售价，把优惠、运费和凑单放进同一套规则里——同时回答“付多少”和“每 100g 多少钱”。
+        </Text>
+        <Box style={{ flexDirection: 'row', gap: 10, marginTop: 28, flexWrap: 'wrap', width: 580 }}>
+            <Box style={{ padding: '8px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#10B981' }} />
+                <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.9)' }}>规格归一：每 100g / 100ml / 件</Text>
+            </Box>
+            <Box style={{ padding: '8px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#2563EB' }} />
+                <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.9)' }}>12 条优惠券规则组合</Text>
+            </Box>
+            <Box style={{ padding: '8px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#FFFFFF', opacity: 0.7 }} />
+                <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.9)' }}>满减凑单分析</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    {/* bottom meta */}
+    <Box style={{ position: 'absolute', left: 64, top: 652, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', letterSpacing: 0.3, fontFamily: 'Bahnschrift' }}>Vue 3 · TypeScript · Django REST · 本地可运行 MVP</Text>
+        <Box style={{ width: 42, height: 1, background: 'rgba(255,255,255,0.25)' }} />
+        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)' }}>真实界面截图演示</Text>
+    </Box>
+
+    {/* browser-framed product screenshot */}
+    <Box style={{ position: 'absolute', left: 700, top: 186, width: 540, height: 410, borderRadius: 18, background: '#FFFFFF', boxShadow: '0 24px 60px rgba(0,0,0,0.45)', flexDirection: 'column', overflow: 'hidden' }}>
+        <Box style={{ height: 36, background: 'rgba(15,23,42,0.04)', flexDirection: 'row', alignItems: 'center', padding: '0 14px', gap: 7 }}>
+            <Box style={{ width: 9, height: 9, borderRadius: 5, background: 'rgba(15,23,42,0.2)' }} />
+            <Box style={{ width: 9, height: 9, borderRadius: 5, background: 'rgba(15,23,42,0.2)' }} />
+            <Box style={{ width: 9, height: 9, borderRadius: 5, background: 'rgba(15,23,42,0.2)' }} />
+            <Box style={{ marginLeft: 12, flex: 1, height: 20, borderRadius: 10, background: 'rgba(15,23,42,0.06)', justifyContent: 'center', padding: '0 10px' }}>
+                <Text style={{ fontSize: 11, color: 'rgba(15,23,42,0.5)', fontFamily: 'Bahnschrift' }}>127.0.0.1:5173 · 比较结果</Text>
+            </Box>
+        </Box>
+        <Image src="assets/ui_results.png" style={{ width: 540, height: 374, objectFit: 'cover', objectPosition: 'top left' }} />
+    </Box>
+
+    {/* floating stat chips */}
+    <Box style={{ position: 'absolute', left: 664, top: 516, flexDirection: 'row', alignItems: 'center', gap: 10, padding: '12px 16px', borderRadius: 14, background: '#FFFFFF', boxShadow: '0 14px 34px rgba(0,0,0,0.35)' }}>
+        <Box style={{ width: 34, height: 34, borderRadius: 10, background: 'rgba(16,185,129,0.12)', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: 700, color: '#10B981', fontFamily: 'Bahnschrift' }}>¥</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 1 }}>
+            <Text style={{ fontSize: 12, color: 'rgba(15,23,42,0.55)' }}>最低单位成本</Text>
+            <Text style={{ fontSize: 20, fontWeight: 700, color: '#10B981', fontFamily: 'Bahnschrift', lineHeight: 1.1 }}>¥1.73 / 100g</Text>
+        </Box>
+    </Box>
+    <Box style={{ position: 'absolute', left: 932, top: 604, flexDirection: 'row', alignItems: 'center', gap: 10, padding: '12px 16px', borderRadius: 14, background: '#FFFFFF', boxShadow: '0 14px 34px rgba(0,0,0,0.35)' }}>
+        <Box style={{ flexDirection: 'column', gap: 1 }}>
+            <Text style={{ fontSize: 12, color: 'rgba(15,23,42,0.55)' }}>最低预计支付</Text>
+            <Text style={{ fontSize: 20, fontWeight: 700, color: '#0F172A', fontFamily: 'Bahnschrift', lineHeight: 1.1 }}>¥26.90</Text>
+        </Box>
+        <Box style={{ padding: '4px 9px', borderRadius: 8, background: 'rgba(37,99,235,0.1)' }}>
+            <Text style={{ fontSize: 12, color: '#2563EB', fontWeight: 600 }}>与最低单价不是同一方案</Text>
+        </Box>
+    </Box>
+</Slide>
