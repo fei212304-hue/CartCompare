@@ -74,7 +74,7 @@ npm run typecheck   # vue-tsc --noEmit，通过
 npm run build       # vue-tsc --noEmit && vite build，通过
 ```
 
-构建产物：1603 modules，`dist/assets/index-*.js` 约 1,069 kB（gzip 347 kB）、CSS 约 379 kB（gzip 52 kB）。Vite 仅提示单个 chunk 超过 500 kB（Element Plus 全量引入所致）。
+构建产物：1652 modules，`dist/assets/index-*.js` 487.17 kB（gzip 167.29 kB）、CSS 130.32 kB（gzip 19.50 kB），无 chunk 体积告警。Element Plus 已改为在 `src/main.ts` 按需注册组件并引入对应组件样式（仅保留实际使用的 15 个组件）；优惠券编辑器已抽取为 `src/components/CouponEditor.vue`，新增与编辑弹窗共用。
 
 ## 当前已知限制
 
@@ -83,4 +83,4 @@ npm run build       # vue-tsc --noEmit && vite build，通过
 3. 比较项更新接口只支持修改价格、数量、运费和优惠；修改商品标题或规格需删除后重新添加。
 4. 多优惠组合要求用户明确确认资格和叠加关系；凑单只分析用户手动提供的候选商品，不自动搜索平台商品。暂不支持跨店满减分摊和自动下单。
 5. Token 存于 localStorage 且无自动过期，仅适合本地 MVP，不得直接部署到公网。
-6. `src/App.vue` 仍为单文件实现（约 750 行），后续宜拆分为组件并使用路由；Element Plus 为全量引入。
+6. `src/App.vue` 仍为单文件实现（约 770 行，含认证、添加、编辑、结果、凑单、历史等页面），尚未引入 vue-router 与更细的组件拆分。

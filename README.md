@@ -93,4 +93,4 @@ npm run build
 
 ## 许可证
 
-本仓库尚未选择开源许可证。正式公开前请根据诉求选择 MIT、Apache-2.0 或 GPL-3.0 并添加 `LICENSE` 文件。
+MIT License，见 `LICENSE`。第三方依赖遵循各自许可证（Vue、Vite、Element Plus 均为 MIT）。

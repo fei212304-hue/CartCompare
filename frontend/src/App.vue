@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import CouponEditor from './components/CouponEditor.vue'
 import { api } from './api/client'
 import type { CurrentUser } from './api/client'
 import type {
@@ -709,24 +710,13 @@ onMounted(async () => {
           <el-form-item label="优惠封顶（元）"><div class="nullable-number"><el-input-number v-model="draft.promotion_max_discount" :min="0" :precision="2" /><el-button v-if="draft.promotion_max_discount !== null" text @click="draft.promotion_max_discount = null">不封顶</el-button></div></el-form-item>
           <el-form-item label="优惠资格备注" class="span-2"><el-input v-model="draft.promotion_note" placeholder="例如：需店铺会员、需先领取优惠券；没有则留空" /></el-form-item>
           <el-form-item class="span-2"><el-checkbox v-model="draft.promotion_eligible">我已确认当前账号满足优惠使用条件（未勾选则不计入优惠）</el-checkbox></el-form-item>
-          <div class="span-2 coupon-editor">
-            <div class="section-heading compact"><div><h3>额外优惠规则（可选）</h3><p>最多添加12条。只有明确确认资格的优惠会参与组合；多券叠加要求每张券都勾选允许叠加。</p></div><el-button size="small" @click="addPromotion('create')">添加优惠券</el-button></div>
-            <article v-for="(coupon, index) in additionalPromotions" :key="index" class="coupon-row">
-              <div class="coupon-title"><strong>优惠券 {{ index + 1 }}</strong><el-button text type="danger" @click="removePromotion('create', index)">删除</el-button></div>
-              <div class="form-grid">
-                <el-form-item label="名称"><el-input v-model="coupon.name" /></el-form-item>
-                <el-form-item label="类型"><el-select v-model="coupon.promotion_type"><el-option label="直接减金额" value="fixed"/><el-option label="满额减" value="threshold"/><el-option label="百分比折扣" value="percent"/></el-select></el-form-item>
-                <el-form-item label="门槛（元）"><el-input-number v-model="coupon.threshold" :min="0" :precision="2"/></el-form-item>
-                <el-form-item :label="coupon.promotion_type === 'percent' ? '折扣比例（%）' : '优惠金额（元）'"><el-input-number v-model="coupon.value" :min="0" :max="coupon.promotion_type === 'percent' ? 100 : undefined" :precision="2"/></el-form-item>
-                <el-form-item label="优惠封顶（元）"><div class="nullable-number"><el-input-number v-model="coupon.max_discount" :min="0" :precision="2"/><el-button v-if="coupon.max_discount !== null" text @click="coupon.max_discount = null">不封顶</el-button></div></el-form-item>
-                <el-form-item label="叠加互斥组"><el-input v-model="coupon.exclusive_group" placeholder="同组最多使用一张"/></el-form-item>
-                <el-form-item label="门槛口径"><el-select v-model="coupon.threshold_basis"><el-option label="优惠前金额" value="original_subtotal"/><el-option label="前序优惠后金额" value="remaining_subtotal"/></el-select></el-form-item>
-                <el-form-item label="优先级"><el-input-number v-model="coupon.priority" :min="1" :max="999" :precision="0"/></el-form-item>
-                <el-form-item class="span-2"><el-checkbox v-model="coupon.eligible">已确认有资格使用</el-checkbox><el-checkbox v-model="coupon.stackable">平台明确允许与其他券叠加</el-checkbox></el-form-item>
-                <el-form-item class="span-2" label="资格 / 规则说明"><el-input v-model="coupon.note" placeholder="例如：新用户券、限指定商品"/></el-form-item>
-              </div>
-            </article>
-          </div>
+          <CouponEditor
+            :promotions="additionalPromotions"
+            title="额外优惠规则（可选）"
+            hint="最多添加12条。只有明确确认资格的优惠会参与组合；多券叠加要求每张券都勾选允许叠加。"
+            @add="addPromotion('create')"
+            @remove="removePromotion('create', $event)"
+          />
           <el-form-item label="价格来源"><el-select v-model="draft.price_source"><el-option label="用户手动录入" value="user_input" /><el-option label="平台结算页面" value="checkout_page" /><el-option label="预估价格" value="estimated" /></el-select></el-form-item>
           <el-form-item class="span-2"><el-checkbox v-model="draft.price_confirmed">我已核对当前 SKU 的售价与规格</el-checkbox></el-form-item>
         </div>
@@ -749,24 +739,13 @@ onMounted(async () => {
         <el-form-item label="优惠封顶（元）"><div class="nullable-number"><el-input-number v-model="editDraft.promotion_max_discount" :min="0" :precision="2" /><el-button v-if="editDraft.promotion_max_discount !== null" text @click="editDraft.promotion_max_discount = null">不封顶</el-button></div></el-form-item>
         <el-form-item label="优惠资格备注" class="span-2"><el-input v-model="editDraft.promotion_note" /></el-form-item>
         <el-form-item class="span-2"><el-checkbox v-model="editDraft.promotion_eligible">已确认当前账号满足优惠使用条件</el-checkbox></el-form-item>
-        <div class="span-2 coupon-editor">
-          <div class="section-heading compact"><div><h3>额外优惠规则</h3><p>可替换当前商品的额外优惠券列表。</p></div><el-button size="small" @click="addPromotion('edit')">添加优惠券</el-button></div>
-          <article v-for="(coupon, index) in editPromotions" :key="index" class="coupon-row">
-            <div class="coupon-title"><strong>优惠券 {{ index + 1 }}</strong><el-button text type="danger" @click="removePromotion('edit', index)">删除</el-button></div>
-            <div class="form-grid">
-              <el-form-item label="名称"><el-input v-model="coupon.name" /></el-form-item>
-              <el-form-item label="类型"><el-select v-model="coupon.promotion_type"><el-option label="直接减金额" value="fixed"/><el-option label="满额减" value="threshold"/><el-option label="百分比折扣" value="percent"/></el-select></el-form-item>
-              <el-form-item label="门槛（元）"><el-input-number v-model="coupon.threshold" :min="0" :precision="2"/></el-form-item>
-              <el-form-item :label="coupon.promotion_type === 'percent' ? '折扣比例（%）' : '优惠金额（元）'"><el-input-number v-model="coupon.value" :min="0" :max="coupon.promotion_type === 'percent' ? 100 : undefined" :precision="2"/></el-form-item>
-              <el-form-item label="优惠封顶（元）"><div class="nullable-number"><el-input-number v-model="coupon.max_discount" :min="0" :precision="2"/><el-button v-if="coupon.max_discount !== null" text @click="coupon.max_discount = null">不封顶</el-button></div></el-form-item>
-              <el-form-item label="叠加互斥组"><el-input v-model="coupon.exclusive_group" placeholder="同组最多使用一张"/></el-form-item>
-              <el-form-item label="门槛口径"><el-select v-model="coupon.threshold_basis"><el-option label="优惠前金额" value="original_subtotal"/><el-option label="前序优惠后金额" value="remaining_subtotal"/></el-select></el-form-item>
-              <el-form-item label="优先级"><el-input-number v-model="coupon.priority" :min="1" :max="999" :precision="0"/></el-form-item>
-              <el-form-item class="span-2"><el-checkbox v-model="coupon.eligible">已确认有资格使用</el-checkbox><el-checkbox v-model="coupon.stackable">平台明确允许与其他券叠加</el-checkbox></el-form-item>
-              <el-form-item class="span-2" label="资格 / 规则说明"><el-input v-model="coupon.note"/></el-form-item>
-            </div>
-          </article>
-        </div>
+        <CouponEditor
+          :promotions="editPromotions"
+          title="额外优惠规则"
+          hint="可替换当前商品的额外优惠券列表。"
+          @add="addPromotion('edit')"
+          @remove="removePromotion('edit', $event)"
+        />
         <el-form-item label="价格来源"><el-select v-model="editDraft.price_source"><el-option label="用户手动录入" value="user_input" /><el-option label="平台结算页面" value="checkout_page" /><el-option label="预估价格" value="estimated" /></el-select></el-form-item>
         <el-form-item class="span-2"><el-checkbox v-model="editDraft.price_confirmed">已核对当前 SKU 售价与规格</el-checkbox></el-form-item>
       </div></el-form>

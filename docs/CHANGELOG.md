@@ -29,3 +29,11 @@
 - 重写根 `README.md`、`frontend/README.md`，更新 `backend/README.md` 的测试数量与部署说明。
 - 新增 `docs/STATUS.md`、`docs/CHANGELOG.md`；Phase 3–5 等历史状态文档归档到 `docs/archive/`。
 - 添加 GitHub Actions CI（后端测试 + 前端类型检查与构建）。
+
+## 2026-12-25 — 许可证与前端打包优化
+
+- 添加 MIT `LICENSE`；`frontend/package.json` 标注 `"license": "MIT"`；三份 README 的许可证说明同步更新。
+- Element Plus 改为按需注册：`src/main.ts` 只注册实际使用的 15 个组件并引入对应组件样式（移除全量 `app.use(ElementPlus)` 与 `element-plus/dist/index.css`）。
+  - 构建产物：JS 1,069.21 kB → **487.17 kB**（gzip 347.18 → 167.29 kB）；CSS 378.82 kB → **130.32 kB**（gzip 52.27 → 19.50 kB）；chunk > 500 kB 告警消失。
+- 新增 `src/components/CouponEditor.vue`，替换新增弹窗与编辑弹窗中重复的优惠券编辑器模板（`App.vue` 793 → 773 行）。
+- 验证：`npm run typecheck`、`npm run build` 通过；后端未改动，62 项测试仍通过。

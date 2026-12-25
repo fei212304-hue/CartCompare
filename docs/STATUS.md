@@ -16,7 +16,7 @@
 | 全部后端测试 | `python manage.py test` | **62 项通过**（39 项纯 Python 单测 + 23 项 Django 测试）|
 | 纯 Python 单测 | `python -m unittest tests.test_link_parser tests.test_price_engine tests.test_promotion_engine tests.test_cart_optimizer` | 39 项通过 |
 | 前端类型检查 | `npm run typecheck` | 通过，无错误 |
-| 前端生产构建 | `npm run build` | 通过：1603 modules，`dist/assets/index-*.js` 1,069.21 kB（gzip 347.18 kB），CSS 378.82 kB（gzip 52.27 kB）；仅 Vite 的 chunk > 500 kB 体积提示 |
+| 前端生产构建 | `npm run build` | 通过：1652 modules，`dist/assets/index-*.js` 487.17 kB（gzip 167.29 kB）、CSS 130.32 kB（gzip 19.50 kB），无 chunk 体积告警 |
 | 锁文件 | `frontend/package-lock.json` | 已由 `npm install --registry https://registry.npmmirror.com` 生成并提交 |
 
 ### API 边界行为（临时脚本实测，非测试套件）
@@ -52,5 +52,5 @@
 4. 历史记录固定截断为最近 50 条，无分页。
 5. DRF 默认 Token 每用户一个：多端共用，登出失效全部设备；无过期与刷新。
 6. 限流默认使用进程内 LocMem 缓存，多进程部署需配置共享缓存。
-7. 前端 `App.vue` 仍为单文件实现（未拆分组件、未引入路由），Element Plus 为全量引入，构建产物 > 1 MB。
+7. 前端 `App.vue` 仍为单文件主体（约 770 行，含登录、添加、结果、凑单、历史等页面，未引入 vue-router）；优惠券编辑器已抽取为 `components/CouponEditor.vue`，Element Plus 已按需注册 15 个组件并引入对应样式（JS 约 487 kB）。
 8. 数据库为 SQLite，生产部署需换 PostgreSQL/MySQL。
